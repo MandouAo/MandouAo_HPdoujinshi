@@ -1,0 +1,61 @@
+---
+import "../../styles/global.css";
+import "../../styles/basic_style.css";
+---
+
+<div
+  id="age-gate"
+  style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); color: white; display: flex; justify-content: center; align-items: center; z-index: 9999;"
+>
+  <div style="text-align:center;" class="age_check">
+    <h2>このサイトは18歳以上向けです</h2>
+    <p>あなたは18歳以上ですか？</p>
+    <div class="age_check_button">
+      <button
+        id="btn-enter"
+        class="dads-button"
+        data-size="md"
+        data-type="outline">はい</button
+      >
+      <button
+        id="btn-leave"
+        class="dads-button"
+        data-size="md"
+        data-type="solid-fill">いいえ</button
+      >
+    </div>
+  </div>
+</div>
+<!-- ストレージ消去（テスト用） -->
+<!--
+<button
+  onclick="localStorage.removeItem('isAdult'); location.reload();"
+  style="position: fixed; bottom: 10px; right: 10px; z-index: 10000; opacity: 0.5;"
+>
+  ストレージ消去（テスト用）
+</button>
+-->
+
+<script>
+  // Astroのscriptタグ内は、デフォルトでこの中だけの世界（モジュールスコープ）
+  const ageGate = document.getElementById("age-gate");
+  const btnEnter = document.getElementById("btn-enter");
+  const btnLeave = document.getElementById("btn-leave");
+
+  // 1. ページ読み込み時のチェック
+  const isAdult = localStorage.getItem("isAdult");
+  if (isAdult === "true" && ageGate) {
+    ageGate.style.display = "none";
+  }
+
+  // 2. 「はい」ボタンの処理
+  btnEnter?.addEventListener("click", () => {
+    localStorage.setItem("isAdult", "true");
+    if (ageGate) ageGate.style.display = "none";
+  });
+
+  // 3. 「いいえ」ボタンの処理
+  btnLeave?.addEventListener("click", () => {
+    window.location.href = "/"; // または "/"
+  });
+</script>
