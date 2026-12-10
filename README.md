@@ -6,3 +6,4 @@
 - RSSの更新通知は、ページの変更ではなく追加でいく（説明の変更で通知がいくかは未確認）
 - Cloudflare Workersの利用について
 - Search Consoleで404が出た場合でも、……/cdn-cgi/l/email-protectionなら問題ない
+- サブドメインの実例を変更
