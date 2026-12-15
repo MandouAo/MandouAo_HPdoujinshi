@@ -7,3 +7,4 @@
 - Cloudflare Workersの利用について
 - Search Consoleで404が出た場合でも、……/cdn-cgi/l/email-protectionなら問題ない
 - サブドメインの実例を変更
+- ノーコードのサイト制作の問題点：AIが噛めない、手作業なので段々レイアウトが崩れてくる
